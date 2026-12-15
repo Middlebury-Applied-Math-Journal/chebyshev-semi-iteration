@@ -8,7 +8,7 @@ This repository contains all the MATLAB files used in this project and how to us
 
 - `README.md` — this file
 - `article/Final Journal article.pdf` — location for the final PDF paper
-- `bio/` — location for bio information and image
+- `bio/bio.md` — location for bio information and image
 
 
 
