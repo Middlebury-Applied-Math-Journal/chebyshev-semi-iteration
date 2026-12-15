@@ -1,5 +1,5 @@
 
-function [u, itCount, xpts, ypts, res, time, err, tau] = my2Dmpp(N, itMax, tol, u, rho, f, g, method, lambdaMin, lambdaMax, u_true)
+function [u, itCount, xpts, ypts, res, err, tau] = my2Dmpp(N, itMax, tol, u, rho, f, g, method, lambdaMin, lambdaMax, u_true)
 
 % This code solves the 2D MPP using Jacobi, first-order Chebyshev, or second-order Chebyshev. 
 % Choose the method you want to use.
@@ -23,7 +23,6 @@ function [u, itCount, xpts, ypts, res, time, err, tau] = my2Dmpp(N, itMax, tol, 
 % xpts: grid points in x axis
 % ypts: grid points in y axis
 % res: vector of relative residual norms for each iteration
-% time: computational time for each vector
 % err: vector of error norms for each iteration
 % tau: vector of first-order Chebyshev parameters for each iteration
 
@@ -37,7 +36,7 @@ rhoinv = 1/rho;
 itCount = 0;
 
 % Input the boundary condition
-u(1,:) = g(xpts(1),ypts); % 1 is technically when x = 0 in [0,1]
+u(1,:) = g(xpts(1),ypts); 
 u(N+2,:) = g(xpts(N+2),ypts);
 u(:,1) = g(xpts,ypts(1));
 u(:,N+2) = g(xpts,ypts(N+2));
@@ -62,7 +61,6 @@ end
 
 % Initialize time, residuals, and errors
 res = zeros(itMax+1,1);
-time = zeros(itMax,1);
 err = zeros(itMax+1,1);
 
 res(1) = norm(r(2:N+1,2:N+1),"fro")/bNorm;
@@ -73,25 +71,22 @@ err(1) = norm(u_true(xpts(2:N+1),ypts(2:N+1)') - u(2:N+1,2:N+1),"fro");
 d = (lambdaMax + lambdaMin)/2;
 c = (lambdaMax - lambdaMin)/2;
 betaPrev = 4/(lambdaMin + lambdaMax); % Beta at k = 1
+beta = 4/(lambdaMin + lambdaMax);
 
 % Check method
 if ~strcmpi(method,'jacobi') && ~strcmpi(method,'cheb1') && ~strcmpi(method,'cheb2')
     error('Unknown method. Use jacobi, cheb1, or cheb2')
 end
 
-% First-order Chebyshev parameters or weights
-if strcmpi(method,'cheb1')
-    tau = zeros(N,1);
-    for k = 1:N
-        tau(k) = 1/(d-c*cos((2*k+1)*pi/(2*N)));
-    end
-end
+% First-order Chebyshev parameters initialized 
+tau = zeros(N,1);
+
 
 % FOR Iteration
 converged = false;
 
 for k = 1:itMax
-    tic
+    
     idx = mod(k-1,N)+1;
 
     % Calculate residual r = b - Au
@@ -113,9 +108,12 @@ for k = 1:itMax
 
     elseif strcmpi(method,'cheb1')
         uNew = u;
-        for i = 2:N+1
-            for j = 2:N+1
+        for h = 1:N
+            for i = 2:N+1
+                for j = 2:N+1
+                tau(h) = 1/(d-c*cos((2*h+1)*pi/(2*N)));
                 uNew(i,j) = u(i,j)+tau(idx)*rhoinv*r(i,j);
+                end
             end
         end
 
@@ -125,7 +123,7 @@ for k = 1:itMax
 
  % Special first step for second-order Chebyshev acceleration
         if k == 1
-            beta = 4/(lambdaMin + lambdaMax);
+            
             for i = 2:N+1
                 for j = 2:N+1
                     uNew(i,j) = u(i,j)+(beta/2)*rhoinv*r(i,j);
@@ -166,7 +164,6 @@ for k = 1:itMax
 
     err(k+1) = norm(u_true(xpts(2:N+1),ypts(2:N+1)') -uNew(2:N+1,2:N+1),"fro");
 
-    time(k) = toc;
     itCount = k;
 
     % Update iterates
@@ -187,7 +184,6 @@ end
 % Trim storage vectors
 res = res(1:itCount+1);
 err = err(1:itCount+1);
-time = time(1:itCount);
 
 if converged
     fprintf('%s converged in %d iterations\n',method,itCount);

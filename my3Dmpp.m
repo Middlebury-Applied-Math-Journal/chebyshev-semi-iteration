@@ -1,4 +1,4 @@
-function [u, itCount, xpts, ypts, zpts, res, time, err, tau] = my3Dmpp(N, itMax, tol, u, rho, f, g, method, lambdaMin, lambdaMax, u_true)
+function [u, itCount, xpts, ypts, zpts, res, err, tau] = my3Dmpp(N, itMax, tol, u, rho, f, g, method, lambdaMin, lambdaMax, u_true)
 
 % This code solves the 3D MPP using Jacobi, first-order Chebyshev, or second-order Chebyshev. 
 % Choose the method you want to use.
@@ -23,7 +23,6 @@ function [u, itCount, xpts, ypts, zpts, res, time, err, tau] = my3Dmpp(N, itMax,
 % ypts: grid points in y axis
 % zpts: grid points in z axis
 % res: vector of relative residual norms for each iteration
-% time: computational time for each vector
 % err: vector of error norms for each iteration
 % tau: vector of first-order Chebyshev parameters for each iteration
 
@@ -39,7 +38,7 @@ rhoinv = 1/rho;
 itCount = 0;
 
 % Input the boundary data
-u(1,:,:) = g(xpts(1),ypts,zpts); % 1 is technically when x = 0 in [0,1]
+u(1,:,:) = g(xpts(1),ypts,zpts); 
 u(N+2,:,:) = g(xpts(N+2),ypts,zpts);
 u(:,1,:) = g(xpts,ypts(1),zpts);
 u(:,N+2,:) = g(xpts,ypts(N+2), zpts);
@@ -70,7 +69,6 @@ end
 
 % Initialize time, residuals, and errors
 res = zeros(itMax+1,1);
-time = zeros(itMax,1);
 err = zeros(itMax+1,1);
 
 res(1) = norm(r_int(:))/bNorm; % residual at k = 0
@@ -85,6 +83,7 @@ err(1) = norm(u_true_vals(:)-u_int(:)); % error at k = 0
 % Chebyshev parameters
 d = (lambdaMax + lambdaMin)/2;
 c = (lambdaMax - lambdaMin)/2;
+beta = 4/(lambdaMin + lambdaMax);
 betaPrev = 4/(lambdaMin + lambdaMax);
 
 % Check method
@@ -92,19 +91,14 @@ if ~strcmpi(method,'jacobi') && ~strcmpi(method,'cheb1') && ~strcmpi(method,'che
     error('Unknown method. Use jacobi, cheb1, or cheb2')
 end
 
-% First-order Chebyshev weights
-if strcmpi(method,'cheb1')
-    tau = zeros(N,1);
-    for k = 1:N
-        tau(k) = 1/(d-c*cos((2*k+1)*pi/(2*N)));
-    end
-end
+% First-order Chebyshev weights initialized
+tau = zeros(N,1);
+
 
 % FOR Iteration
 converged = false;
 
 for k = 1:itMax
-    tic
     idx = mod(k-1,N)+1;
 
     % Calculate residual r = b - Au
@@ -129,14 +123,19 @@ for k = 1:itMax
         end
 
     elseif strcmpi(method,'cheb1')
+       
         uNew = u;
-        for i = 2:N+1
-            for j = 2:N+1
-                for l = 2:N+1
-                uNew(i,j,l) = u(i,j,l)+tau(idx)*rhoinv*r(i,j,l);
-                end 
+
+        for h = 1:N
+            for i = 2:N+1
+                for j = 2:N+1
+                    for l = 2:N+1
+                    tau(h) = 1/(d-c*cos((2*h+1)*pi/(2*N)));
+                    uNew(i,j,l) = u(i,j,l)+tau(idx)*rhoinv*r(i,j,l);
+                    end 
+                end
             end
-        end
+        end 
 
     elseif strcmpi(method,'cheb2')
         uNew = u;
@@ -144,7 +143,7 @@ for k = 1:itMax
 
         % Special first step 
         if k == 1
-            beta = 4/(lambdaMin + lambdaMax);
+            
             for i = 2:N+1
                 for j = 2:N+1
                     for l = 2:N+1
@@ -196,7 +195,6 @@ for k = 1:itMax
     % Calculate error
     err(k+1) = norm(u_true_vals(:)-uNew_int(:));
 
-    time(k) = toc;
     itCount = k;
 
     % Update iterates
@@ -217,7 +215,6 @@ end
 % Trim vectors
 res = res(1:itCount+1);
 err = err(1:itCount+1);
-time = time(1:itCount);
 
 if converged
     fprintf('%s converged in %d iterations\n',method,itCount);
