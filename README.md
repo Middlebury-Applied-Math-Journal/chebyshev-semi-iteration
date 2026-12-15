@@ -16,6 +16,6 @@ This repository contains all the MATLAB files used in this project.
 
 
 ## Attribution and AI Disclosure statement
-- Citations: in the journal article, ChatGPT was used to write references in appropriate citation format.
+- Citations: in the journal article, ChatGPT was used to write references in an appropriate citation format.
 - LaTeX equations: in the journal article, ChatGPT was used to write align consecutive lines of equations for easier legibility.
 - MATLAB: ChatGPT was used to clean up lines of code by suggesting comments, removing unnecessary lines, and adding safety check points. ChatGPT was also used to learn how to use unfamiliar function handles in MATLAB. 
