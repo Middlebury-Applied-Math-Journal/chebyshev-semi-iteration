@@ -7,7 +7,7 @@ This repository contains all the MATLAB files used in this project.
 ## Repository structure
 
 - `README.md` — this file
-- `article` — location for the final PDF paper
+- `article` — location for the final journal article in PDF
 - `bio` — location for bio information and image
 - `Functions` - location for function files
 - `Figures` - figures of results appearing in the article
@@ -15,5 +15,7 @@ This repository contains all the MATLAB files used in this project.
 
 
 
-## Instructions 
-All instructions are detailed in the files. 
+## Attribution and AI Disclosure statement
+- Citations: in the journal article, ChatGPT was used to write references in appropriate citation format.
+- LaTeX equations: in the journal article, ChatGPT was used to write align consecutive lines of equations for easier legibility.
+- MATLAB: ChatGPT was used to clean up lines of code by suggesting comments, removing unnecessary lines, and adding safety check points. ChatGPT was also used to learn how to use unfamiliar function handles in MATLAB. 
