@@ -2,7 +2,7 @@
 ## Abstract
 Solving linear systems is a task shared among several fields such as math, science, and engineering. Using direct row reduction or Gaussian elimination to tackle these problems is common, but becomes computationally expensive when linear systems are large and sparse. As a result, we use linear, stationary iteration methods (e.g. Jacobi, Gauss-Seidel, SOR) to address the computational cost by starting with an initial guess to be linearly updated until reach the true solution within a set tolerance. However, as the system is large, a stationary method may be slow to converge to the true solution, which motivates the need for an acceleration method to improve its convergence. In this project, we investigate the first- and second-order Chebyshev semi-iteration (SI) methods, more broadly known as Chebyshev accelerations, as a way to accelerate the Jacobi method, using two- and three-dimensional Model Poisson Problems (MPP) as our applications. The main idea is to bound the eigenvalues of the iteration matrix and construct a polynomial that reduces the error over successive steps. We will implement code and design experiments in MATLAB to assess changes in convergence due to spatial dimensions, eigenvalues, and mesh-grid refinement of discretized problems.
 ## Description 
-This repository contains all the MATLAB files used in this project and how to use them.
+This repository contains all the MATLAB files used in this project.
 
 ## Required files structure
 
