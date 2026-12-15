@@ -25,4 +25,5 @@ This repository contains all the MATLAB files used in this project.
 ## Attribution and AI Disclosure statement
 - Citations: in the journal article, ChatGPT was used to write references in an appropriate citation format.
 - LaTeX equations: in the journal article, ChatGPT was used to write align consecutive lines of equations for easier legibility.
-- MATLAB: ChatGPT was used to clean up lines of code by suggesting comments, removing unnecessary lines, and adding safety check points. ChatGPT was also used to learn how to use unfamiliar function handles in MATLAB. 
+- MATLAB: ChatGPT was used to clean up lines of code by suggesting comments, removing unnecessary lines, and adding safety check points. ChatGPT was also used to learn how to use unfamiliar function handles in MATLAB.
+- MATLAB: Prof. Michaela Kubacki provided the function files applying the Jacobi method to any linear system, and a separate file encoding the two-dimensional Model Poisson Problem, and Halimatou Dieye derived the three-dimensional case and Chebyshev acceleration methods using these files. 
