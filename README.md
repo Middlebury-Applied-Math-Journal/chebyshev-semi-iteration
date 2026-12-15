@@ -26,4 +26,7 @@ This repository contains all the MATLAB files used in this project.
 - Citations: in the journal article, ChatGPT was used to write references in an appropriate citation format.
 - LaTeX equations: in the journal article, ChatGPT was used to write align consecutive lines of equations for easier legibility.
 - MATLAB: ChatGPT was used to clean up lines of code by suggesting comments, removing unnecessary lines, and adding safety check points. ChatGPT was also used to learn how to use unfamiliar function handles in MATLAB.
-- MATLAB: Prof. Michaela Kubacki provided the function files applying the Jacobi method to any linear system, and a separate file encoding the two-dimensional Model Poisson Problem, and Halimatou Dieye derived the three-dimensional case and Chebyshev acceleration methods using these files. 
+- MATLAB: Prof. Michaela Kubacki provided the function files applying the Jacobi method to any linear system, and a separate file encoding the two-dimensional Model Poisson Problem, and Halimatou Dieye derived the three-dimensional case and Chebyshev acceleration methods using these files.
+- Nonstationary parameters in MATLAB: I used formulas from
+    - Eric Darve, The Chebyshev iteration method, 2026, `https://ericdarve.github.ioNLA/content/chebyshev_acceleration.html`.
+    - Martin H. Gutknecht, Stefan Röllin, The Chebyshev iteration revisited, Parallel Computing, Volume 28, Issue 2, 2002, Pages 263-283, ISSN 0167-8191, `https://doi.org/10.1016/S0167-8191(01)00139-9`.
