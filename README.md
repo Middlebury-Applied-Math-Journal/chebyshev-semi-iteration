@@ -7,7 +7,7 @@ This repository contains all the MATLAB files used in this project and how to us
 ## Required files structure
 
 - `README.md` — this file
-- `pdf/` — location for the final PDF paper
+- `article/Final Journal article.pdf` — location for the final PDF paper
 - `bio/` — location for bio information and image
 
 
