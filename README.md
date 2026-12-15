@@ -1,7 +1,9 @@
 # The Chebyshev Acceleration of the Jacobi Method for Solving Sparse Linear Systems
 
 **Course:** MATH 0728 Advanced Numerical Analysis
+
 **Author:** Halimatou Dieye
+
 **Environment:** MATLAB (Online or Desktop)
 
 ## Abstract
