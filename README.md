@@ -4,7 +4,7 @@ Solving linear systems is a task shared among several fields such as math, scien
 ## Description 
 This repository contains all the MATLAB files used in this project.
 
-## Required files structure
+## Repository structure
 
 - `README.md` — this file
 - `article` — location for the final PDF paper
@@ -15,5 +15,5 @@ This repository contains all the MATLAB files used in this project.
 
 
 
-## Repository structure 
-- `mpp_main_app_2d.mlx`
+## Instructions 
+All instructions are detailed in the files. 
